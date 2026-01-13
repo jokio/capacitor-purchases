@@ -19,7 +19,7 @@ import com.android.billingclient.api.PurchasesUpdatedListener;
 @CapacitorPlugin(name = "Purchases")
 public class PurchasesPlugin extends Plugin {
 
-    private Subscriptions implementation;
+    private Purchases implementation;
 
     private BillingClient billingClient;
 
@@ -76,7 +76,7 @@ public class PurchasesPlugin extends Plugin {
                 .setListener(purchasesUpdatedListener)
                 .enablePendingPurchases()
                 .build();
-        implementation = new Subscriptions(this, billingClient);
+        implementation = new Purchases(this, billingClient);
 
     }
 

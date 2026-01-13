@@ -45,7 +45,7 @@ public class Purchases {
     private String googleVerifyEndpoint = "";
     private String googleBid = "";
 
-    public Purchases(SubscriptionsPlugin plugin, BillingClient billingClient) {
+    public Purchases(PurchasesPlugin plugin, BillingClient billingClient) {
 
         this.billingClient = billingClient;
         this.billingClient.startConnection(new BillingClientStateListener() {
