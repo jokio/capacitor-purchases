@@ -1,11 +1,14 @@
 {
-  "name": "capacitor-purchases",
+  "name": "@jokio/capacitor-purchases",
   "version": "0.1.0",
   "description": "IAP Purchases integration for iOS and Android",
   "main": "dist/plugin.cjs.js",
   "module": "dist/esm/index.js",
   "types": "dist/esm/index.d.ts",
   "unpkg": "dist/plugin.js",
+  "publishConfig": {
+    "access": "public"
+  },
   "files": [
     "android/src/main/",
     "android/build.gradle",
