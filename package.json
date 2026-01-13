@@ -1,6 +1,6 @@
 {
   "name": "capacitor-purchases",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "IAP Purchases integration for iOS and Android",
   "main": "dist/plugin.cjs.js",
   "module": "dist/esm/index.js",
