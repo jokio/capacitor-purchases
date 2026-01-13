@@ -1,5 +1,5 @@
 {
-  "name": "@jokio/capacitor-purchases",
+  "name": "capacitor-native-purchases",
   "version": "0.1.1",
   "description": "IAP Purchases integration for iOS and Android",
   "main": "dist/plugin.cjs.js",

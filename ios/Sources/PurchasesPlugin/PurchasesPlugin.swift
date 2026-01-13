@@ -7,7 +7,6 @@ import StoreKit
  * here: https://capacitorjs.com/docs/plugins/ios
  */
 @objc(PurchasesPlugin)
-@CapacitorPlugin(name: "CapacitorPurchases")
 public class PurchasesPlugin: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "PurchasesPlugin"
     public let jsName = "Purchases"
