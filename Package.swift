@@ -2,11 +2,11 @@
 import PackageDescription
 
 let package = Package(
-    name: "CapacitorPurchases",
+    name: "CapacitorNativePurchases",
     platforms: [.iOS(.v15)],
     products: [
         .library(
-            name: "CapacitorPurchases",
+            name: "CapacitorNativePurchases",
             targets: ["PurchasesPlugin"])
     ],
     dependencies: [
