@@ -297,7 +297,7 @@ public class Purchases {
 
     }
 
-    public void purchaseProduct(String productIdentifier, String userId, PluginCall call) {
+    public void purchaseProduct(String productIdentifier, String accountToken, PluginCall call) {
 
         JSObject response = new JSObject();
 
@@ -329,8 +329,8 @@ public class Purchases {
                                             )
                                     );
 
-                            if (userId != null && !userId.isEmpty()) {
-                                paramsBuilder.setObfuscatedAccountId(userId);
+                            if (accountToken != null && !accountToken.isEmpty()) {
+                                paramsBuilder.setObfuscatedAccountId(accountToken);
                             }
 
                             BillingFlowParams billingFlowParams = paramsBuilder.build();

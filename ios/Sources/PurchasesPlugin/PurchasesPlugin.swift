@@ -50,11 +50,11 @@ public class PurchasesPlugin: CAPPlugin, CAPBridgedPlugin {
             return
         }
       
-        let userId = call.getString("userId")
+        let accountToken = call.getString("accountToken")
 
         Task {
             do {
-              let response = await implementation.purchaseProduct(productIdentifier, userId: userId)
+              let response = await implementation.purchaseProduct(productIdentifier, accountToken: accountToken)
                 call.resolve(response)
             }
         }

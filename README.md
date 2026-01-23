@@ -13,17 +13,17 @@ npx cap sync
 
 <docgen-index>
 
-* [`echo(...)`](#echo)
-* [`getProductDetails(...)`](#getproductdetails)
-* [`purchaseProduct(...)`](#purchaseproduct)
-* [`getCurrentEntitlements()`](#getcurrententitlements)
-* [`getLatestTransaction(...)`](#getlatesttransaction)
-* [`manageSubscriptions()`](#managesubscriptions)
-* [`setGoogleVerificationDetails(...)`](#setgoogleverificationdetails)
-* [`addListener('ANDROID-PURCHASE-RESPONSE', ...)`](#addlistenerandroid-purchase-response-)
-* [`restorePurchases()`](#restorepurchases)
-* [Interfaces](#interfaces)
-* [Type Aliases](#type-aliases)
+- [`echo(...)`](#echo)
+- [`getProductDetails(...)`](#getproductdetails)
+- [`purchaseProduct(...)`](#purchaseproduct)
+- [`getCurrentEntitlements()`](#getcurrententitlements)
+- [`getLatestTransaction(...)`](#getlatesttransaction)
+- [`manageSubscriptions()`](#managesubscriptions)
+- [`setGoogleVerificationDetails(...)`](#setgoogleverificationdetails)
+- [`addListener('ANDROID-PURCHASE-RESPONSE', ...)`](#addlistenerandroid-purchase-response-)
+- [`restorePurchases()`](#restorepurchases)
+- [Interfaces](#interfaces)
+- [Type Aliases](#type-aliases)
 
 </docgen-index>
 
@@ -44,8 +44,7 @@ A test method which just returns what is passed in
 
 **Returns:** <code>Promise&lt;{ value: string; }&gt;</code>
 
---------------------
-
+---
 
 ### getProductDetails(...)
 
@@ -61,25 +60,23 @@ Receives a product ID and returns the product details
 
 **Returns:** <code>Promise&lt;<a href="#productdetailsresponse">ProductDetailsResponse</a>&gt;</code>
 
---------------------
-
+---
 
 ### purchaseProduct(...)
 
 ```typescript
-purchaseProduct(options: { productIdentifier: string; userId?: string; }) => Promise<PurchaseProductResponse>
+purchaseProduct(options: { productIdentifier: string; accountToken?: string; }) => Promise<PurchaseProductResponse>
 ```
 
 Receives the product ID which the user wants to purchase and returns the transaction ID
 
-| Param         | Type                                                         |
-| ------------- | ------------------------------------------------------------ |
-| **`options`** | <code>{ productIdentifier: string; userId?: string; }</code> |
+| Param         | Type                                                               |
+| ------------- | ------------------------------------------------------------------ |
+| **`options`** | <code>{ productIdentifier: string; accountToken?: string; }</code> |
 
 **Returns:** <code>Promise&lt;<a href="#purchaseproductresponse">PurchaseProductResponse</a>&gt;</code>
 
---------------------
-
+---
 
 ### getCurrentEntitlements()
 
@@ -89,8 +86,7 @@ getCurrentEntitlements() => Promise<CurrentEntitlementsResponse>
 
 **Returns:** <code>Promise&lt;<a href="#currententitlementsresponse">CurrentEntitlementsResponse</a>&gt;</code>
 
---------------------
-
+---
 
 ### getLatestTransaction(...)
 
@@ -104,8 +100,7 @@ getLatestTransaction(options: { productIdentifier: string; }) => Promise<LatestT
 
 **Returns:** <code>Promise&lt;<a href="#latesttransactionresponse">LatestTransactionResponse</a>&gt;</code>
 
---------------------
-
+---
 
 ### manageSubscriptions()
 
@@ -115,8 +110,7 @@ manageSubscriptions() => any
 
 **Returns:** <code>any</code>
 
---------------------
-
+---
 
 ### setGoogleVerificationDetails(...)
 
@@ -128,8 +122,7 @@ setGoogleVerificationDetails(options: { googleVerifyEndpoint: string; bid: strin
 | ------------- | ----------------------------------------------------------- |
 | **`options`** | <code>{ googleVerifyEndpoint: string; bid: string; }</code> |
 
---------------------
-
+---
 
 ### addListener('ANDROID-PURCHASE-RESPONSE', ...)
 
@@ -144,8 +137,7 @@ addListener(eventName: 'ANDROID-PURCHASE-RESPONSE', listenerFunc: (response: And
 
 **Returns:** <code>Promise&lt;<a href="#pluginlistenerhandle">PluginListenerHandle</a>&gt;</code>
 
---------------------
-
+---
 
 ### restorePurchases()
 
@@ -155,11 +147,9 @@ restorePurchases() => Promise<RestorePurchasesResponse>
 
 **Returns:** <code>Promise&lt;<a href="#restorepurchasesresponse">RestorePurchasesResponse</a>&gt;</code>
 
---------------------
-
+---
 
 ### Interfaces
-
 
 #### ProductDetailsResponse
 
@@ -168,7 +158,6 @@ restorePurchases() => Promise<RestorePurchasesResponse>
 | **`responseCode`**    | <code><a href="#productdetailsresponsecode">ProductDetailsResponseCode</a></code>       |
 | **`responseMessage`** | <code><a href="#productdetailsresponsemessage">ProductDetailsResponseMessage</a></code> |
 | **`data`**            | <code><a href="#product">Product</a></code>                                             |
-
 
 #### Product
 
@@ -179,14 +168,12 @@ restorePurchases() => Promise<RestorePurchasesResponse>
 | **`displayName`**       | <code>string</code> |
 | **`description`**       | <code>string</code> |
 
-
 #### PurchaseProductResponse
 
 | Prop                  | Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **`responseCode`**    | <code>0 \| 1 \| 2 \| 5 \| 4 \| 3 \| -1</code>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | **`responseMessage`** | <code>'Incompatible with web' \| 'Could not find a product matching the given productIdentifier' \| 'Successfully purchased product' \| '<a href="#product">Product</a> seems to have been purchased but the transaction failed verification' \| 'User closed the native popover before purchasing' \| '<a href="#product">Product</a> request made but is currently pending - likely due to parental restrictions' \| 'An unknown error occurred whilst in the purchasing process' \| 'Successfully opened native popover' \| 'Failed to open native popover'</code> |
-
 
 #### CurrentEntitlementsResponse
 
@@ -195,7 +182,6 @@ restorePurchases() => Promise<RestorePurchasesResponse>
 | **`responseCode`**    | <code><a href="#currententitlementsresponsecode">CurrentEntitlementsResponseCode</a></code>       |
 | **`responseMessage`** | <code><a href="#currententitlementsresponsemessage">CurrentEntitlementsResponseMessage</a></code> |
 | **`data`**            | <code>Transaction[]</code>                                                                        |
-
 
 #### Transaction
 
@@ -209,7 +195,6 @@ restorePurchases() => Promise<RestorePurchasesResponse>
 | **`isTrial`**           | <code>boolean</code> |
 | **`purchaseToken`**     | <code>string</code>  |
 
-
 #### LatestTransactionResponse
 
 | Prop                  | Type                                                                                          |
@@ -218,13 +203,11 @@ restorePurchases() => Promise<RestorePurchasesResponse>
 | **`responseMessage`** | <code><a href="#latesttransactionresponsemessage">LatestTransactionResponseMessage</a></code> |
 | **`data`**            | <code><a href="#transaction">Transaction</a></code>                                           |
 
-
 #### PluginListenerHandle
 
 | Prop         | Type                                      |
 | ------------ | ----------------------------------------- |
 | **`remove`** | <code>() =&gt; Promise&lt;void&gt;</code> |
-
 
 #### AndroidPurchasedTrigger
 
@@ -232,64 +215,68 @@ restorePurchases() => Promise<RestorePurchasesResponse>
 | ----------- | -------------------- |
 | **`fired`** | <code>boolean</code> |
 
-
 #### RestorePurchasesResponse
 
 | Prop            | Type                 |
 | --------------- | -------------------- |
 | **`completed`** | <code>boolean</code> |
 
-
 ### Type Aliases
-
 
 #### ProductDetailsResponseCode
 
 <code>-1 | 0 | 1</code>
 
-
 #### ProductDetailsResponseMessage
 
-<code>'Incompatible with web' | 'Successfully found the product details for given productIdentifier' | 'Could not find a product matching the given productIdentifier'</code>
-
+<code>
+  'Incompatible with web' | 'Successfully found the product details for given productIdentifier' | 'Could not find a
+  product matching the given productIdentifier'
+</code>
 
 #### PurchaseProductIOSResponseCode
 
 <code>-1 | 0 | 1 | 2 | 3 | 4 | 5</code>
 
-
 #### PurchaseProductAndroidResponseCode
 
 <code>-1 | 0 | 1</code>
 
-
 #### PurchaseProductIOSResponseMessage
 
-<code>'Incompatible with web' | 'Successfully purchased product' | 'Could not find a product matching the given productIdentifier' | '<a href="#product">Product</a> seems to have been purchased but the transaction failed verification' | 'User closed the native popover before purchasing' | '<a href="#product">Product</a> request made but is currently pending - likely due to parental restrictions' | 'An unknown error occurred whilst in the purchasing process'</code>
-
+<code>
+  'Incompatible with web' | 'Successfully purchased product' | 'Could not find a product matching the given
+  productIdentifier' | '<a href="#product">Product</a> seems to have been purchased but the transaction failed
+  verification' | 'User closed the native popover before purchasing' | '<a href="#product">Product</a> request made but
+  is currently pending - likely due to parental restrictions' | 'An unknown error occurred whilst in the purchasing
+  process'
+</code>
 
 #### PurchaseProductAndroidResponseMessage
 
 <code>'Incompatible with web' | 'Successfully opened native popover' | 'Failed to open native popover'</code>
 
-
 #### CurrentEntitlementsResponseCode
 
 <code>-1 | 0 | 1 | 2</code>
 
-
 #### CurrentEntitlementsResponseMessage
 
-<code>'Incompatible with web' | 'Successfully found all entitlements across all product types' | 'No entitlements were found' | 'Unknown problem trying to retrieve entitlements'</code>
-
+<code>
+  'Incompatible with web' | 'Successfully found all entitlements across all product types' | 'No entitlements were
+  found' | 'Unknown problem trying to retrieve entitlements'
+</code>
 
 #### LatestTransactionResponseCode
 
 <code>-1 | 0 | 1 | 2 | 3</code>
 
-
 #### LatestTransactionResponseMessage
 
-<code>'Incompatible with web' | 'Successfully found the latest transaction matching given productIdentifier' | 'Could not find a product matching the given productIdentifier' | 'No transaction for given productIdentifier, or it could not be verified' | 'Unknown problem trying to retrieve latest transaction'</code>
+<code>
+  'Incompatible with web' | 'Successfully found the latest transaction matching given productIdentifier' | 'Could not
+  find a product matching the given productIdentifier' | 'No transaction for given productIdentifier, or it could not be
+  verified' | 'Unknown problem trying to retrieve latest transaction'
+</code>
 
 </docgen-api>

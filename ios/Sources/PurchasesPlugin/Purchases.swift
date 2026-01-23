@@ -91,7 +91,7 @@ import UIKit
     }
 
     @available(iOS 15.0.0, *)
-    @objc public func purchaseProduct(_ productIdentifier: String, userId: String?) async -> PluginCallResultData {
+    @objc public func purchaseProduct(_ productIdentifier: String, accountToken: String?) async -> PluginCallResultData {
         
         do {
 
@@ -102,7 +102,7 @@ import UIKit
                 ];
             };
           
-            let userUUID = UUID(uuidString: userId ?? "") ?? UUID()
+            let userUUID = UUID(uuidString: accountToken ?? "") ?? UUID()
             
             let result: Product.PurchaseResult = try await product.purchase(options: [
               .appAccountToken(userUUID)

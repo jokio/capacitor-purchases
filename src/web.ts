@@ -23,7 +23,10 @@ export class PurchasesWeb extends WebPlugin implements PurchasesPlugin {
       responseMessage: 'Incompatible with web',
     };
   }
-  async purchaseProduct(options: { productIdentifier: string; userId?: string }): Promise<PurchaseProductResponse> {
+  async purchaseProduct(options: {
+    productIdentifier: string;
+    accountToken?: string;
+  }): Promise<PurchaseProductResponse> {
     console.info(options);
     return {
       responseCode: -1,

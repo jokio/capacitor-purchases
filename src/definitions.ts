@@ -15,9 +15,9 @@ export interface PurchasesPlugin {
   /**
    * Receives the product ID which the user wants to purchase and returns the transaction ID
    * @param options.productId contains the productIdentifier
-   * @param options.userId contains userId linked to your system, must by UUID.
+   * @param options.accountToken contains accountToken linked to your system's user one to one, must by UUID.
    */
-  purchaseProduct(options: { productIdentifier: string; userId?: string }): Promise<PurchaseProductResponse>;
+  purchaseProduct(options: { productIdentifier: string; accountToken?: string }): Promise<PurchaseProductResponse>;
 
   getCurrentEntitlements(): Promise<CurrentEntitlementsResponse>;
 

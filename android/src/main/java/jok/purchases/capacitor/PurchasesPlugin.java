@@ -118,13 +118,13 @@ public class PurchasesPlugin extends Plugin {
     public void purchaseProduct(PluginCall call) {
 
         String productIdentifier = call.getString("productIdentifier");
-        String userId = call.getString("userId", "");
+        String accountToken = call.getString("accountToken", "");
 
         if(productIdentifier == null) {
             call.reject("Must provide a productID");
         }
 
-        implementation.purchaseProduct(productIdentifier, userId, call);
+        implementation.purchaseProduct(productIdentifier, accountToken, call);
 
     }
 
