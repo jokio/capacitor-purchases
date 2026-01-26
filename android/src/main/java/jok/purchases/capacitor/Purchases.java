@@ -23,7 +23,6 @@ import com.getcapacitor.PluginCall;
 
 import android.content.Context;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 
 import java.io.BufferedReader;
@@ -243,7 +242,7 @@ public class Purchases {
 
     billingClient.startConnection(new BillingClientStateListener() {
       @Override
-      public void onBillingSetupFinished(@NonNull BillingResult billingResult) {
+      public void onBillingSetupFinished(BillingResult billingResult) {
         if (billingResult.getResponseCode() == BillingClient.BillingResponseCode.OK) {
           billingClientIsConnected = 1;
           reconnectAttempts = 0; // Reset on successful connection
